@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fátima Sanz</title>
+    <link rel="icon" sizes="32x32" href="../icon/cropped-logonuevo-32x32.png">
+    <link rel="icon" sizes="192x192" href="../icon/cropped-logonuevo-192x192.png">
+
+<style>
+    @import "../css/_theme.css";
+
+    body {
+      margin: 0;
+      font-family: var(--primary-font);
+      background-color: var(--white);
+      color: var(--grey-950);
+    }
+
+    .perfil-contenedor {
+      display: flex;
+      gap: 35px;
+      max-width: 960px;
+      margin: 30px auto;
+      padding: 25px;
+      background-color: var(--white);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
+    }
+
+.foto-perfil {
+      position: relative;
+      width: 270px;
+      flex-shrink: 0;
+      overflow: hidden;
+      border-right: 12px solid var(--main-color);
+      border-bottom-right-radius: 55px;
+    }
+
+    .foto-perfil img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      border-bottom-right-radius: 48px;
+    }
+
+    .datos-perfil {
+      flex: 1;
+    }
+
+    .nombre-perfil {
+      font-size: 2.2rem;
+      color: var(--main-color);
+      margin-top: 0;
+      margin-bottom: 14px;
+    }
+
+    .descripcion-perfil {
+      font-family: var(--condensed-font);
+      font-style: italic;
+      color: var(--grey-800);
+      margin-bottom: 22px;
+      line-height: 1.5;
+    }
+
+    .lista-datos p {
+      margin: 6px 0;
+      color: var(--grey-950);
+    }
+
+    .contacto-perfil {
+      margin-top: 22px;
+      color: var(--grey-950);
+    }
+
+    .contacto-perfil a {
+      color: var(--main-color);
+      text-decoration: underline;
+    }
+
+    .contacto-perfil a:active {
+      color: var(--accent-color);
+    }
+  </style>
+
+
+</head>
+<body>
+    
+<header></header>
+
+  <section class="perfil-contenedor">
+    <div class="foto-perfil">
+      <img src="30629401.jpg">
+    </div>
+
+    <div class="datos-perfil">
+      <h1 class="nombre-perfil">Fátima Sanz</h1>
+
+      <p class="descripcion-perfil">
+        <em>Soy estudiante de Computacion en la Universidad Central de Venezuela (UCV), actualmente
+            cursando el sexto semestre de la carrera. Fan de escapar a la playa siempre que puedo y 
+            de hornear roles de canela para vender y compartir con mi familia.
+        </em>
+      </p>
+
+      <div class="lista-datos">
+        <p>Mi color favorito es: Rojo</p>
+        <p>Mi libro favorito es: Once Minutos</p>
+        <p>Mi género musical favorito es: Pop-Rock latino</p>
+        <p>Mi videojuego favorito es: Among Us</p>
+        <p><strong>Lenguajes de programación aprendidos:</strong> <b>C/C++, Python, HTML, JavaScript</b></p>
+      </div>
+
+      <p class="contacto-perfil">
+        Si necesitan comunicarse conmigo me pueden escribir a:
+        <a href="mailto:fatimasanzq@gmail.com">fatimasanzq@gmail.com</a>
+      </p>
+    </div>
+  </section>
+
+  <footer></footer>
+
+</body>
+</html>
