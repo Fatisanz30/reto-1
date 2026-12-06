@@ -1,51 +1,49 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Fátima Sanz</title>
-    <link rel="icon" sizes="32x32" href="../icon/cropped-logonuevo-32x32.png">
-    <link rel="icon" sizes="192x192" href="../icon/cropped-logonuevo-192x192.png">
-
-<style>
-    @import "../css/_theme.css";
-
-    body {
-      margin: 0;
-      font-family: var(--primary-font);
-      background-color: var(--white);
-      color: var(--grey-950);
-    }
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fátima Sanz</title>
+  <link rel="icon" sizes="32x32" href="../icon/cropped-logonuevo-32x32.png">
+  <link rel="icon" sizes="192x192" href="../icon/cropped-logonuevo-192x192.png">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
     .perfil-contenedor {
       display: flex;
+      align-items: flex-start;
       gap: 35px;
-      max-width: 960px;
-      margin: 30px auto;
-      padding: 25px;
+      width: 100%;
+      max-width: 100%;
+      margin: 0;
+      padding: 0 36px 0 0;
       background-color: var(--white);
       box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
     }
 
 .foto-perfil {
-      position: relative;
-      width: 270px;
-      flex-shrink: 0;
-      overflow: hidden;
-      border-right: 12px solid var(--main-color);
-      border-bottom-right-radius: 55px;
-    }
+  position: relative;
+  box-sizing: border-box;
+  width: 320px;
+  height: 430px;
+  margin-top: 0;
+  flex-shrink: 0;
+  background-color: var(--main-color);
+  padding-right: 8px;
+  overflow: hidden;
+}
 
     .foto-perfil img {
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: center top;
       display: block;
-      border-bottom-right-radius: 48px;
+      border-bottom-right-radius: 75px;
     }
 
     .datos-perfil {
       flex: 1;
+      padding: 28px 0 32px;
     }
 
     .nombre-perfil {
@@ -64,7 +62,10 @@
     }
 
     .lista-datos p {
-      margin: 6px 0;
+      display: grid;
+      grid-template-columns: 270px 1fr;
+      gap: 16px;
+      margin: 8px 0;
       color: var(--grey-950);
     }
 
@@ -81,17 +82,49 @@
     .contacto-perfil a:active {
       color: var(--accent-color);
     }
+
+    @media (max-width: 768px) {
+      .perfil-contenedor {
+        flex-direction: column;
+        padding: 0 20px 24px;
+      }
+
+      .foto-perfil {
+        width: 100%;
+        max-width: 320px;
+        height: 360px;
+      }
+
+      .datos-perfil {
+        padding: 8px 0 0;
+      }
+
+      .lista-datos p {
+        grid-template-columns: 1fr;
+        gap: 4px;
+      }
+    }
   </style>
-
-
 </head>
 <body>
-    
-<header></header>
+  <header>
+    <nav>
+      <a href="../index.html" class="logo-ati">ATI<span class="ucv-tag">[UCV]</span>Log</a>
+
+      <form class="buscador-form" action="#" method="get">
+        <input type="text" placeholder="Nombre..." aria-label="Buscar estudiante">
+        <button type="submit">Buscar</button>
+      </form>
+
+      <div class="user-badge">
+        <img src="../icon/userIcon.svg" alt="Usuario">
+      </div>
+    </nav>
+  </header>
 
   <section class="perfil-contenedor">
     <div class="foto-perfil">
-      <img src="30629401.jpg">
+      <img src="./30629401.jpg" alt="Fátima Sanz">
     </div>
 
     <div class="datos-perfil">
@@ -105,10 +138,10 @@
       </p>
 
       <div class="lista-datos">
-        <p>Mi color favorito es: Rojo</p>
-        <p>Mi libro favorito es: Once Minutos</p>
-        <p>Mi género musical favorito es: Pop-Rock latino</p>
-        <p>Mi videojuego favorito es: Among Us</p>
+        <p><span>Mi color favorito es:</span><span>Rojo</span></p>
+        <p><span>Mi libro favorito es:</span><span>Once Minutos</span></p>
+        <p><span>Mi género musical favorito es:</span><span>Pop-Rock latino</span></p>
+        <p><span>Mi videojuego favorito es:</span><span>Among Us</span></p>
         <p><strong>Lenguajes de programación aprendidos:</strong> <b>C/C++, Python, HTML, JavaScript</b></p>
       </div>
 
@@ -119,7 +152,8 @@
     </div>
   </section>
 
-  <footer></footer>
-
+  <footer>
+    <p>Copyright © 2026 Escuela de computación - ATI. Todos los derechos reservados</p>
+  </footer>
 </body>
 </html>
