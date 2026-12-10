@@ -7,19 +7,21 @@
   <link rel="icon" sizes="32x32" href="./icon/cropped-logonuevo-32x32.png">
   <link rel="icon" sizes="192x192" href="./icon/cropped-logonuevo-192x192.png">
   <link rel="stylesheet" href="./css/style.css">
+  <script src="conf/configES.json"></script>
+  <script src="js/profile.js"></script>
 </head>
 <body>
   <header>
     <nav>
-      <a href="./index.html" class="logo-ati">ATI<span class="ucv-tag">[UCV]</span>Log</a>
+      <a href="./index.html" class="logo-ati"></a>
 
-      <form class="buscador-form" action="#" method="get">
-        <input type="text" placeholder="Nombre..." aria-label="Buscar estudiante">
-        <button type="submit">Buscar</button>
+      <form class="buscador-form" action="./index.html" method="get">
+        <input type="text" name="q" placeholder="" aria-label="">
+        <button type="submit"></button>
       </form>
 
       <div class="user-badge">
-        <img src="./icon/userIcon.svg" alt="Usuario">
+        <img src="./icon/userIcon.svg" alt="">
       </div>
       <span class="menu-movil" aria-hidden="true">&#9776;</span>
     </nav>
@@ -38,11 +40,11 @@
       </p>
 
       <div class="lista-datos">
-        <p><span></span><span></span></p>
-        <p><span></span><span></span></p>
-        <p><span></span><span></span></p>
-        <p><span></span><span></span></p>
-        <p><strong></strong> <b></b></p>
+        <p data-field="color"><span></span><span></span></p>
+        <p data-field="book"><span></span><span></span></p>
+        <p data-field="music"><span></span><span></span></p>
+        <p data-field="video_game"><span></span><span></span></p>
+        <p data-field="language"><strong></strong> <b></b></p>
       </div>
 
       <p class="contacto-perfil">
