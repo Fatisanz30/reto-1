@@ -10,20 +10,23 @@
 </head>
 
 <body>
-  <header>
-    <nav>
-      <a href="#" class="logo-ati">ATI<span class="ucv-tag">[UCV]</span>Log</a>
+ <header>
+  <nav>
+    <a href="#" class="logo-ati">ATI<span class="ucv-tag">[UCV]</span>Log</a>
 
-      <form class="buscador-form" action="#" method="get">
-        <input type="text" placeholder="Nombre..." aria-label="Buscar estudiante">
-        <button type="submit">Buscar</button>
-      </form>
+    <form class="buscador-form" action="#" method="get">
+      <input type="text" placeholder="Nombre..." aria-label="Buscar estudiante">
+      <button type="submit">Buscar</button>
+    </form>
 
-      <div class="user-badge">
-        <img src="./icon/userIcon.svg" alt="Usuario">
-      </div>
-    </nav>
-  </header>
+    <div class="user-badge">
+      <img src="./icon/userIcon.svg" alt="Usuario">
+    </div>
+
+    <span class="menu-movil" aria-hidden="true">&#9776;</span>
+  </nav>
+</header>
+  
 
   <section class="listado-estudiantes">
     <h1>Semestre 2026-2</h1>
@@ -32,7 +35,10 @@
       <article class="tarjeta-estudiante es-propia">
         <a href="./30629401/profile.html" class="enlace-tarjeta">
           <div class="foto-marco">
-            <img src="./30629401/30629401.jpg" alt="Fátima Sanz">
+            <picture>
+              <source media="(min-width: 769px)" srcset="./30629401/30629401Big.jpg">
+              <img src="./30629401/30629401Small.jpg" alt="Fátima Sanz">
+            </picture>
           </div>
           <p class="nombre-estudiante">Fátima Sanz</p>
         </a>
