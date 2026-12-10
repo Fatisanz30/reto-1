@@ -14,4 +14,5 @@ const config = {
 	"email":"Se precisar entrar em contato comigo, pode escrever para [email]",
 	"search": "Buscar",
 	"profile": "Meu perfil"
+	"noResults": "No profiles matching name: "
 }

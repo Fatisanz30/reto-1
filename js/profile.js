@@ -201,6 +201,35 @@ function initProfilePage(activeConfig) {
   initStaticConfig(activeConfig);
   const ci = getCiFromUrl() || "30629401";
   loadProfileScript(ci, activeConfig);
+
+  function initProfilePage(activeConfig) {
+  initStaticConfig(activeConfig);
+  setupProfileSearchRedirect();
+  const ci = getCiFromUrl() || "30629401";
+  loadProfileScript(ci, activeConfig);
+}
+
+function setupProfileSearchRedirect() {
+  const form = document.querySelector(".buscador-form");
+  const input = document.querySelector(".buscador-form input[type='text']");
+  if (!form || !input) return;
+
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const q = input.value.trim();
+    const langParam = new URLSearchParams(window.location.search).get("lang");
+    const params = new URLSearchParams();
+    if (q) {
+      params.set("q", q);
+    }
+    if (langParam) {
+      params.set("lang", langParam);
+    }
+    const queryString = params.toString();
+    window.location.href = queryString ? `./index.html?${queryString}` : "./index.html";
+  });
+}
+
 }
 
 document.addEventListener("DOMContentLoaded", () => {
