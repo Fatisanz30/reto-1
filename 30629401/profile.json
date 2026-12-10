@@ -1,0 +1,15 @@
+const profile = {	
+	"name":"Fátima Sanz",
+	"description":"Soy estudiante de Computacion en la Universidad Central de Venezuela (UCV), actualmente
+            cursando el sexto semestre de la carrera. Fan de escapar a la playa siempre que puedo y 
+            de hornear roles de canela para vender y compartir con mi familia."
+	"book": ["Once Minutos"],
+	"music": ["Pop-Rock latino"],
+	"video_game": ["Amoung Us"],
+	"language":["C/C++" "Python", "HTML", "JavaScript"],
+	"email":"fatimasanzq@gmail.com",
+	"ci":"30629401",
+	"gender": "femenino",
+	"birth_date":"30/05/2001",
+	"image_ext": ".jpg"
+}
