@@ -1,21 +1,63 @@
+function getLangFromUrl() {
+  const params = new URLSearchParams(window.location.search);
+  const langParam = (params.get("lang") || "ES").trim().toUpperCase();
+  const allowedLangs = ["ES", "EN", "PT"];
+  return allowedLangs.includes(langParam) ? langParam : "ES";
+}
+
+function loadConfigForLang(lang, callback) {
+  const fallbackConfig = typeof config !== "undefined" ? config : undefined;
+
+  if (lang === "ES") {
+    callback(fallbackConfig);
+    return;
+  }
+
+  const filePath = `conf/config${lang}.json`;
+
+  try {
+    const xhr = new XMLHttpRequest();
+    xhr.open("GET", filePath, true);
+    xhr.onload = function () {
+      if ((xhr.status === 200 || xhr.status === 0) && xhr.responseText) {
+        try {
+          const factory = new Function(`${xhr.responseText}\nreturn typeof config !== "undefined" ? config : undefined;`);
+          const loadedConfig = factory();
+          callback(loadedConfig || fallbackConfig);
+          return;
+        } catch (e) {
+          console.warn(`No se pudo interpretar ${filePath}:`, e);
+        }
+      }
+      callback(fallbackConfig);
+    };
+    xhr.onerror = function () {
+      callback(fallbackConfig);
+    };
+    xhr.send();
+  } catch (e) {
+    callback(fallbackConfig);
+  }
+}
+
 function getCiFromUrl() {
   const params = new URLSearchParams(window.location.search);
   return params.get("ci") || params.get("id") || "";
 }
 
-function getSiteParts() {
-  const parts = Array.isArray(config?.site) ? config.site : [];
+function getSiteParts(activeConfig = typeof config !== "undefined" ? config : undefined) {
+  const parts = Array.isArray(activeConfig?.site) ? activeConfig.site : [];
   const cleanParts = parts.map((p) => String(p).replace(/[\[\]]/g, ""));
   const title = cleanParts.join("");
   return { parts, cleanParts, title };
 }
 
-function initStaticConfig() {
-  if (typeof config === "undefined") {
+function initStaticConfig(activeConfig = typeof config !== "undefined" ? config : undefined) {
+  if (typeof activeConfig === "undefined") {
     return;
   }
 
-  const { parts, cleanParts, title } = getSiteParts();
+  const { parts, cleanParts, title } = getSiteParts(activeConfig);
   if (title) {
     document.title = title;
   }
@@ -27,31 +69,31 @@ function initStaticConfig() {
   }
 
   const searchInput = document.querySelector(".buscador-form input[type='text']");
-  if (searchInput && config.search) {
-    searchInput.placeholder = config.search;
-    searchInput.setAttribute("aria-label", config.search);
+  if (searchInput && activeConfig.search) {
+    searchInput.placeholder = activeConfig.search;
+    searchInput.setAttribute("aria-label", activeConfig.search);
   }
 
   const searchButton = document.querySelector(".buscador-form button[type='submit']");
-  if (searchButton && config.search) {
-    searchButton.textContent = config.search;
+  if (searchButton && activeConfig.search) {
+    searchButton.textContent = activeConfig.search;
   }
 
   const footerText = document.querySelector("footer p");
-  if (footerText && config.copyRight) {
-    footerText.textContent = config.copyRight;
+  if (footerText && activeConfig.copyRight) {
+    footerText.textContent = activeConfig.copyRight;
   }
 }
 
-function pickLabel(singularKey, pluralKey, values) {
-  if (typeof config === "undefined") {
+function pickLabel(singularKey, pluralKey, values, activeConfig = typeof config !== "undefined" ? config : undefined) {
+  if (typeof activeConfig === "undefined") {
     return "";
   }
   const count = Array.isArray(values) ? values.length : values ? 1 : 0;
-  if (count > 1 && config[pluralKey]) {
-    return config[pluralKey];
+  if (count > 1 && activeConfig[pluralKey]) {
+    return activeConfig[pluralKey];
   }
-  return config[singularKey] || config[pluralKey] || "";
+  return activeConfig[singularKey] || activeConfig[pluralKey] || "";
 }
 
 function formatValues(values) {
@@ -61,12 +103,12 @@ function formatValues(values) {
   return values ? String(values) : "";
 }
 
-function renderProfile() {
+function renderProfile(activeConfig = typeof config !== "undefined" ? config : undefined) {
   if (typeof profile === "undefined") {
     return;
   }
 
-  const { title: siteTitle } = getSiteParts();
+  const { title: siteTitle } = getSiteParts(activeConfig);
   if (profile.name) {
     document.title = siteTitle ? `${profile.name} - ${siteTitle}` : profile.name;
   }
@@ -91,8 +133,8 @@ function renderProfile() {
   const colorRow = document.querySelector('.lista-datos p[data-field="color"]');
   if (colorRow) {
     const spans = colorRow.querySelectorAll("span");
-    if (spans[0] && typeof config !== "undefined") {
-      spans[0].textContent = config.color || config.favorite_color || "";
+    if (spans[0] && typeof activeConfig !== "undefined") {
+      spans[0].textContent = activeConfig.color || activeConfig.favorite_color || "";
     }
     if (spans[1]) {
       spans[1].textContent = formatValues(profile.color);
@@ -111,7 +153,7 @@ function renderProfile() {
     const spans = row.querySelectorAll("span");
     const values = profile[field];
     if (spans[0]) {
-      spans[0].textContent = pickLabel(singular, plural, values);
+      spans[0].textContent = pickLabel(singular, plural, values, activeConfig);
     }
     if (spans[1]) {
       spans[1].textContent = formatValues(values);
@@ -123,7 +165,7 @@ function renderProfile() {
     const strongEl = langRow.querySelector("strong");
     const bEl = langRow.querySelector("b");
     if (strongEl) {
-      strongEl.textContent = pickLabel("language", "languages", profile.language);
+      strongEl.textContent = pickLabel("language", "languages", profile.language, activeConfig);
     }
     if (bEl) {
       bEl.textContent = formatValues(profile.language);
@@ -134,8 +176,8 @@ function renderProfile() {
   if (contactRow) {
     const spanEl = contactRow.querySelector("span");
     const linkEl = contactRow.querySelector("a");
-    if (spanEl && typeof config !== "undefined") {
-      spanEl.textContent = config.contact || config.email_text || "";
+    if (spanEl && typeof activeConfig !== "undefined") {
+      spanEl.textContent = activeConfig.contact || activeConfig.email_text || "";
     }
     if (linkEl && profile.email) {
       linkEl.href = `mailto:${profile.email}`;
@@ -144,21 +186,27 @@ function renderProfile() {
   }
 }
 
-function loadProfileScript(ci) {
+function loadProfileScript(ci, activeConfig) {
   if (!ci) return;
   const script = document.createElement("script");
   script.src = `./${ci}/profile.json`;
-  script.onload = renderProfile;
+  script.onload = () => renderProfile(activeConfig);
   script.onerror = () => {
     console.warn(`No se pudo cargar ./${ci}/profile.json`);
   };
   document.head.appendChild(script);
 }
 
-function initProfilePage() {
-  initStaticConfig();
+function initProfilePage(activeConfig) {
+  initStaticConfig(activeConfig);
   const ci = getCiFromUrl() || "30629401";
-  loadProfileScript(ci);
+  loadProfileScript(ci, activeConfig);
 }
 
-document.addEventListener("DOMContentLoaded", initProfilePage);
+document.addEventListener("DOMContentLoaded", () => {
+  const lang = getLangFromUrl();
+  document.documentElement.lang = lang.toLowerCase();
+  loadConfigForLang(lang, (activeConfig) => {
+    initProfilePage(activeConfig);
+  });
+});
